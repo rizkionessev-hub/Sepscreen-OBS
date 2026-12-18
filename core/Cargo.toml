@@ -1,0 +1,17 @@
+[package]
+name = "sepscreen_core"
+version = "0.2.0"
+edition = "2021"
+description = "Inti SepScreen untuk plugin OBS: ADB + server scrcpy + decoder H.264, tanpa GUI"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+openh264 = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
