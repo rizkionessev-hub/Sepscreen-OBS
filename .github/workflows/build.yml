@@ -49,7 +49,7 @@ jobs:
           $out = cargo rustc --release --manifest-path core/Cargo.toml --lib -- --print native-static-libs 2>&1 | Out-String
           $m = [regex]::Match($out, 'native-static-libs:\s*(.+)')
           if (-not $m.Success) { Write-Host $out; throw "native-static-libs tidak ditemukan" }
-          $libs = ($m.Groups[1].Value.Trim() -split '\s+' | Where-Object { $_ -ne 'msvcrt.lib' }) -join ';'
+          $libs = ($m.Groups[1].Value.Trim() -split '\s+' | Where-Object { $_ -match '\.lib$' -and $_ -ne 'msvcrt.lib' }) -join ';'
           "SYSLIBS=$libs" | Out-File -Append $env:GITHUB_ENV -Encoding utf8
           Write-Host "syslibs: $libs"
 
